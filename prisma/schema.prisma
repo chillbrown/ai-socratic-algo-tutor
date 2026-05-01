@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Problem {
+  id               Int      @id @default(autoincrement())
+  title            String
+  url              String
+  platform         String   // "luogu" | "codeforces"
+  difficulty       String   // "easy" | "medium" | "hard"
+  competitionLevel String   // "CSP-J" | "CSP-S" | "NOIP" | "NOI"
+  algorithmTags    String   // JSON 字符串，如 '["贪心","排序"]'
+  description      String?  // 题目描述
+  inputFormat      String?  // 输入格式说明
+  outputFormat     String?  // 输出格式说明
+  sampleInput      String?  // 样例输入
+  sampleOutput     String?  // 样例输出
+  notes            String?  // 特殊说明/注意事项
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
